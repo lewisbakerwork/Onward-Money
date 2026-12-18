@@ -811,7 +811,7 @@ if(SC.tx&&SC.tx.n)spendIngest(SC.tx,v.name)}
 else if(kind==='bill'){let c=m;if(c){if(v.amt!==c.amt)c.hist.push('Amount changed from '+gbp(c.amt)+' to '+gbp(v.amt)+' from a statement ('+tds()+')');c.amt=v.amt;if(v.due)c.day=Math.min(31,v.due)}else{c={id:'b'+Date.now(),n:v.name.replace(/[<>&"]/g,''),amt:v.amt,day:Math.min(31,v.due||1),m:'manual',rem:[1,0,0],hist:['Added from a statement']};S.C.push(c)}c.stm=MK();c.sdate=sd;if(v.sched)c.fixed=true;id=c.id;const ak=document.getElementById('sc_arr');if(ak&&ak.checked&&v.arr>0){const an=c.n+' arrears';let ad=S.D.find(q=>q.typ==='arr'&&q.n===an);if(ad){ad.sb=v.arr;ad.s=v.arr;ad.ver=true}else{S.base=null;const did='d'+Date.now();ad={id:did,n:an,sb:v.arr,s:v.arr,ver:true,apr:0,min:v.arr,typ:'arr'};S.D.push(ad);S.C.push({id:'c'+did,n:an,amt:v.arr,day:v.due||c.day||1,m:'manual',debt:did,rem:[1,0,1],hist:['Added from a bill']})}S.got[ad.id]=MK();ad.sdate=sd}}
 S.q=[];S.upd=tds();logAct();return id}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-a]');if(!a||!SC)return;const k=a.dataset.a;
-if(k==='x'||(e.target.classList&&e.target.classList.contains('ov'))){SC=null;return}
+if(k==='x'){if(e.target===a||a.tagName==='BUTTON')SC=null;return}
 if(k==='scedit'){SC.v=scGather();SC.edit=!SC.edit;render();return}
 if(k==='scforce'){SC.force=true;render();return}
 if(k==='scok'){const v=scGather();SC.v=v;const kind=SC.kind;if(!v.name&&kind!=='acct'){SC.edit=true;render();return say('Please add a name.')}
